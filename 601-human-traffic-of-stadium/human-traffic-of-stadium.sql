@@ -1,14 +1,11 @@
-SELECT id,visit_date,people
-FROM (
-    SELECT *,
-           LEAD(id, 1) OVER (ORDER BY id) AS next_id,
-           LEAD(id, 2) OVER (ORDER BY id) AS next_id2,
-           LAG(id, 1) OVER (ORDER BY id) AS prev_id,
-           LAG(id, 2) OVER (ORDER BY id) AS prev_id2
-    FROM stadium
-    WHERE people >= 100
-) AS t
-WHERE (next_id = id + 1 AND next_id2 = id + 2)
-   OR (prev_id = id - 1 AND next_id = id + 1)
-   OR (prev_id = id - 1 AND prev_id2 = id - 2)
-ORDER BY visit_date;
+select id,visit_date,people from(
+    select *,lead(id,1) over(order by id)as next1,
+    lag(id,1) over(order by id)as prev1,
+    lead(id,2) over(order by id)as next2,
+    lag(id,2) over(order by id)as prev2
+    from stadium where people>=100
+)as t
+where (next1=id+1 and next2=id+2)
+or (prev1=id-1 and next1=id+1)
+or(prev1=id-1 and prev2=id-2)
+order by visit_date
