@@ -11,13 +11,9 @@ class Solution:
         for key,value in freq.items():
             if value%2==0:
                 total+=value
-            elif value%2!=0:
+            else:
                 total+=(value-1)
                 c+=1
         if c>=1:
             total+=1
         return total
-            
-
-
-        
