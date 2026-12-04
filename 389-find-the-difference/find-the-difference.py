@@ -12,12 +12,10 @@ class Solution:
                 freq2[i]+=1
             else:
                 freq2[i]=1
-        for key in freq2:
+        for key,value in freq2.items():
             if key not in freq1:
                 return key
             elif freq2[key]>freq1[key]:
                 return key
 
-
-            
         
