@@ -9,8 +9,6 @@ class Solution:
                 count+=d[total-k]
             if total in d:
                 d[total]+=1
-            else:
+            if total not in d:
                 d[total]=1
         return count
-
-        
