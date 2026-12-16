@@ -1,9 +1,8 @@
 class Solution:
     def reverseVowels(self, s: str) -> str:
+        s=list(s)
         left=0
         right=len(s)-1
-        s=list(s)
-        result=""
         while left<right:
             if s[left] in 'aeiouAEIOU' and s[right] in 'aeiouAEIOU':
                 s[left],s[right]=s[right],s[left]
@@ -11,10 +10,10 @@ class Solution:
                 right-=1
             elif s[left] not in 'aeiouAEIOU':
                 left+=1
-            elif s[right] not in 'aeiouAEIOU':
+            else:
                 right-=1
+        ans=""
         for i in s:
-            result+=i
-        return result
-
+            ans+=i 
+        return ans
         
