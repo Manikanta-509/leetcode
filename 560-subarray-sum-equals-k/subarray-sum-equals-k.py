@@ -12,3 +12,4 @@ class Solution:
             if total not in d:
                 d[total]=1
         return count
+        
