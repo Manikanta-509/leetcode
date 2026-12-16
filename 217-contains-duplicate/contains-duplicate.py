@@ -6,9 +6,8 @@ class Solution:
                 freq[i]+=1
             else:
                 freq[i]=1
-        for value in freq.values():
+        for key,value in freq.items():
             if value>=2:
                 return True
         return False
-        
         
