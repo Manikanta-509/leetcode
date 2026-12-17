@@ -1,9 +1,10 @@
 class Solution:
     def maxVowels(self, s: str, k: int) -> int:
         d={}
+        max1=0
+
         j=0
         c=0
-        max1=0
         for i in range(len(s)):
             d[s[i]]=d.get(s[i],0)+1
             if s[i] in 'aeiou':
@@ -19,5 +20,4 @@ class Solution:
             if i>=k-1:
                 max1=max(c,max1)
         return max1
-
         
