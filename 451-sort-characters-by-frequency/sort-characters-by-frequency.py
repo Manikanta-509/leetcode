@@ -11,4 +11,3 @@ class Solution:
         for i in d:
             result+=i*freq[i]
         return result
-        
