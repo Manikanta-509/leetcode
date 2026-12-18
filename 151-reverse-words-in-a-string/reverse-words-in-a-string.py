@@ -10,15 +10,15 @@ class Solution:
         result=""
         for i in s:
             result+=i
+        ans=""
         result=result.split()
-        ans=''
         for i in result:
+            rev=""
             if i!="":
-                rev=""
                 for j in range(len(i)):
-                    rev=i[j]+rev
+                    rev=i[j]+rev 
                 if ans!="":
-                    ans+=' '
+                    ans+=" "
                 ans+=rev
         return ans
         
