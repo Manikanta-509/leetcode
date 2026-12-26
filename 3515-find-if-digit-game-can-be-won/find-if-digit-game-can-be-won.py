@@ -1,11 +1,15 @@
-class Solution(object):
-    def canAliceWin(self, nums):
+class Solution:
+    def canAliceWin(self, nums: List[int]) -> bool:
         single=0
         double=0
         for i in nums:
-            if 10<=i<=99:
-                double+=i
-            else:
+            if i<=9:
                 single+=i
-        return double!=single
+            else:
+                double+=i
+        if single>double:
+            return True 
+        elif double>single:
+            return True
+        return False
         
