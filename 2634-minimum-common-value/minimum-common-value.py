@@ -1,23 +1,25 @@
-class Solution:
-    def getCommon(self, nums1: list[int], nums2: list[int]) -> int:
-        left=0
-        right=0 
-        l=[]
-        while left<len(nums1) and right<len(nums2):
-            if nums1[left]<nums2[right]:
-                left+=1
-            elif nums1[left]>nums2[right]:
-                right+=1
+class Solution(object):
+    def getCommon(self, nums1, nums2):
+        freq={}
+        freq1={}
+        for i in nums1:
+            if i in freq:
+                freq[i]+=1
             else:
-                l.append(nums1[left])
-                left+=1
-                right+=1
-        if len(l)>0:
-            min_value=l[0]
-            for i in range(1,len(l)):
-                if l[i]<min_value:
-                    min_value=l[i]
-            return min_value
-        else:
+                freq[i]=1
+        for i in nums2:
+            if i in freq1:
+                freq1[i]+=1
+            else:
+                freq1[i]=1
+        l=[]
+        min_ele=float('inf')
+        for key,value in freq.items():
+            if key in freq1:
+                l.append(key)
+        for i in range(len(l)):
+            if l[i]<min_ele:
+                min_ele=l[i]
+        if min_ele==float('inf'):
             return -1
-            
+        return min_ele
