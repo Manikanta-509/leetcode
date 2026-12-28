@@ -6,6 +6,7 @@ class Solution:
             for j in arr2:
                 if abs(i-j)<=d:
                     flag=False
+                    break
             if flag:
                 count+=1
         return count
