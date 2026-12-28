@@ -1,25 +1,12 @@
 class Solution(object):
     def getCommon(self, nums1, nums2):
-        freq={}
-        freq1={}
-        for i in nums1:
-            if i in freq:
-                freq[i]+=1
+        i=0
+        j=0
+        while i<len(nums1) and j<len(nums2):
+            if nums1[i]==nums2[j]:
+                return nums1[i]
+            elif nums1[i]>nums2[j]:
+                j+=1
             else:
-                freq[i]=1
-        for i in nums2:
-            if i in freq1:
-                freq1[i]+=1
-            else:
-                freq1[i]=1
-        l=[]
-        min_ele=float('inf')
-        for key,value in freq.items():
-            if key in freq1:
-                l.append(key)
-        for i in range(len(l)):
-            if l[i]<min_ele:
-                min_ele=l[i]
-        if min_ele==float('inf'):
-            return -1
-        return min_ele
+                i+=1
+        return -1
